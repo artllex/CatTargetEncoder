@@ -1,27 +1,18 @@
 # CatTargetEncoder
 
+**[Original source · encoder.py](encoder.py)**
+
 Keep the original row index and column labels when a target encoder returns an array.
 
-## How to use it
+The linked file preserves the historical implementation, comments and any embedded examples unchanged. It may depend on the original project environment.
 
-A small wrapper around a supplied encoder. The original wrapper supplied fit and transform. This standalone version also delegates to its fit_transform method so scikit-learn TargetEncoder can cross-fit. Only pass the columns you want encoded. The supplied names label the output and do not select columns.
+## Standalone example
 
-## Reproduce the example
+The [adapted implementation and usage notes](examples/README.md) live separately in `examples/`. The dependency list, synthetic demo and tests in that directory apply to the adapted implementation.
 
-Use Python 3.11 in a fresh virtual environment. All inputs are synthetic.
-
-```sh
+```bash
+cd examples
 python -m pip install -r requirements.txt
 python example.py
 python -m pytest -q
 ```
-
-The example trains on three groups and checks that an unseen group receives the global training mean. A second test compares training values against scikit-learn directly.
-
-[Implementation](encoder.py) · [Example](example.py) · [Tests](test_transformer.py)
-
-## Scope
-
-Standalone research code adapted from a larger Python workflow. The tests cover the cases above. The implementation retains the original Polish technical notes.
-
-Arkadiusz Pajda · BSD-3-Clause
